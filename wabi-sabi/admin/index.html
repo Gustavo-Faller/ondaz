@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Painel Wabi Sabi</title>
+<link rel="icon" type="image/png" href="/wabi-sabi/favicon.png">
+<link rel="apple-touch-icon" href="/wabi-sabi/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Tenor+Sans&display=swap">
+<style>
+:root{--ink:#0a0a0a;--ink2:#141414;--ink3:#2b2b2b;--fg:#f4f4f1;--mist:#a3a39e;--ok:#7fbf6a;--bad:#e0675e;--gold:#d9b45a;
+--fd:"Cormorant Garamond",Georgia,serif;--fb:"Tenor Sans","Optima",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--fb);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+h1,h2{font-family:var(--fd);font-weight:600;margin:0;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--ink);cursor:pointer;text-decoration:none;font-size:14px}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--ink3)}
+.btn.danger{background:transparent;color:var(--bad);border-color:#5a2a26}
+.btn:disabled{opacity:.5;cursor:default}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;color:var(--mist)}
+.field input,.field select,.field textarea{width:100%;background:var(--ink);border:1px solid var(--ink3);border-radius:10px;padding:12px;font-size:16px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--fg);outline-offset:1px}
+.hint{font-size:12.5px;color:var(--mist);margin:0}
+.err{color:var(--bad);font-size:14px;margin:0}
+/* login */
+#login{min-height:100svh;display:grid;place-items:center;padding:24px}
+#login form{width:min(380px,100%);display:grid;gap:16px}
+#login img{width:200px;margin:0 auto 8px}
+/* topo */
+header.top{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink3);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+header.top h1{font-size:24px}
+header.top nav{display:flex;gap:8px}
+header.top nav .btn{min-height:38px;padding:0 14px;font-size:13px}
+.tools{display:grid;gap:10px;padding-block:18px 10px}
+.tools .row{display:flex;gap:10px;flex-wrap:wrap}
+.tools .row>*{flex:1;min-width:150px}
+.stats{color:var(--mist);font-size:13px}
+/* lista */
+.cat{margin-top:22px}
+.cat h2{font-size:24px;padding-bottom:8px;border-bottom:1px solid var(--ink3);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cat h2 small{font-family:var(--fb);font-size:12px;color:var(--mist);font-weight:400}
+.dish{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1d1d1d}
+.dish .ph{width:56px;height:56px;border-radius:8px;background:var(--ink2) center/cover;border:1px solid var(--ink3)}
+.dish .tx{min-width:0}
+.dish .nm{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dish .pr{font-size:13px;color:var(--mist)}
+.dish .pr s{margin-left:6px}
+.dish.off .nm,.dish.off .ph{opacity:.4}
+.chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.chip{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--ink3)}
+.chip.promo{background:#5a1e19;color:#ffb3ab}
+.chip.dest{background:#3d3215;color:var(--gold)}
+.chip.off{background:#2a2a2a;color:var(--mist)}
+.dish .edit{min-height:38px;padding:0 14px;font-size:13px}
+/* editor */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:grid;align-items:end}
+.panel{background:var(--ink2);border-top:1px solid var(--ink3);border-radius:18px 18px 0 0;max-height:94svh;overflow:auto;width:100%;max-width:640px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:16px}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:18px;border:1px solid var(--ink3)}}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.panel h2{font-size:28px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink3);background:none;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.photo .ph{width:110px;height:110px;border-radius:12px;background:var(--ink) center/cover;border:1px dashed var(--ink3);display:grid;place-items:center;color:var(--mist);font-size:12px;text-align:center}
+.photo .acts{display:grid;gap:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--ink3);border-radius:12px;cursor:pointer}
+.switch span{display:grid}
+.switch small{color:var(--mist);font-size:12px}
+.switch input{width:22px;height:22px;accent-color:var(--fg)}
+.box{display:grid;gap:12px;padding:14px;border:1px solid var(--ink3);border-radius:12px;background:var(--ink)}
+.foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.foot .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--fg);color:var(--ink);padding:12px 20px;border-radius:999px;z-index:30;transition:transform .3s;font-size:14px;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast.bad{background:var(--bad);color:#fff}
+.empty{padding:40px 0;text-align:center;color:var(--mist)}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm" novalidate>
+    <img src="/wabi-sabi/logo.webp" alt="Wabi Sabi Culinária Japonesa" width="720" height="408">
+    <h1 style="text-align:center;font-size:30px">Painel do cardápio</h1>
+    <div class="field"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <header class="top"><div class="wrap">
+    <h1>Painel Wabi Sabi</h1>
+    <nav><a class="btn ghost" href="/wabi-sabi/cardapio/" target="_blank" rel="noopener">Ver cardápio</a><button class="btn ghost" id="menuBtn" type="button">Conta</button></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="tools">
+      <button class="btn" id="newBtn" type="button">+ Adicionar prato</button>
+      <div class="row">
+        <div class="field"><label for="q">Buscar prato</label><input id="q" type="search" placeholder="Ex.: temaki"></div>
+        <div class="field"><label for="fcat">Categoria</label><select id="fcat"><option value="">Todas</option></select></div>
+        <div class="field"><label for="fst">Mostrar</label><select id="fst"><option value="">Todos</option><option value="promo">Em promoção</option><option value="dest">Destaques</option><option value="off">Escondidos</option></select></div>
+      </div>
+      <p class="stats" id="stats"></p>
+    </div>
+    <div id="list"></div>
+    <div style="height:60px"></div>
+  </main>
+</section>
+
+<div class="sheet" id="ed" hidden>
+  <form class="panel" id="edForm" novalidate>
+    <header><h2 id="edTitle">Editar prato</h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></header>
+    <div class="photo">
+      <div class="ph" id="fPh">Sem foto</div>
+      <div class="acts">
+        <label class="btn ghost" for="fFile" style="cursor:pointer">Escolher foto</label>
+        <input id="fFile" type="file" accept="image/*" hidden>
+        <button class="btn ghost" type="button" id="fNoPhoto">Remover foto</button>
+      </div>
+    </div>
+    <div class="field"><label for="fNome">Nome do prato</label><input id="fNome" required maxlength="120"></div>
+    <div class="field"><label for="fCat">Categoria</label><select id="fCat"></select></div>
+    <div class="field"><label for="fDesc">Descrição (opcional)</label><textarea id="fDesc" rows="3" maxlength="900" placeholder="Ex.: Salmão, cream cheese e cebolinha."></textarea></div>
+    <div class="field"><label for="fPreco">Preço (R$)</label><input id="fPreco" inputmode="decimal" placeholder="Ex.: 39,90" required></div>
+    <label class="switch"><span>Em promoção<small>Mostra o preço antigo riscado e o selo de desconto</small></span><input type="checkbox" id="fPromo"></label>
+    <div class="box" id="promoBox" hidden>
+      <div class="field"><label for="fAntigo">Preço normal, antes da promoção (R$)</label><input id="fAntigo" inputmode="decimal" placeholder="Ex.: 49,90"></div>
+      <p class="hint" id="promoInfo"></p>
+    </div>
+    <label class="switch"><span>Aparece no cardápio<small>Desligue quando o prato acabar ou sair do cardápio</small></span><input type="checkbox" id="fAtivo"></label>
+    <label class="switch"><span>Destaque no carrossel<small>Aparece em "O melhor da casa", no topo do cardápio</small></span><input type="checkbox" id="fDest"></label>
+    <div class="box" id="destBox" hidden>
+      <div class="field"><label for="fCham">Frase curta acima do nome (opcional)</label><input id="fCham" maxlength="40" placeholder="Ex.: O mais pedido"></div>
+      <div class="field"><label for="fFrase">Texto do destaque (opcional)</label><input id="fFrase" maxlength="140" placeholder="Ex.: Salmão e camarão com tarê."></div>
+    </div>
+    <p class="err" id="edErr" hidden></p>
+    <div class="foot">
+      <button class="btn danger" type="button" id="delBtn">Excluir</button>
+      <button class="btn" type="submit" id="saveBtn">Salvar</button>
+    </div>
+    <div class="box" id="delBox" hidden>
+      <p style="margin:0">Excluir <strong id="delName"></strong> do cardápio? Isso não pode ser desfeito. Se for só por um tempo, desligue "Aparece no cardápio".</p>
+      <div class="foot"><button class="btn ghost" type="button" id="delNo">Cancelar</button><button class="btn danger" type="button" id="delYes">Excluir prato</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="acc" hidden>
+  <form class="panel" id="accForm" novalidate>
+    <header><h2>Conta</h2><button class="x" type="button" data-close aria-label="Fechar">✕</button></header>
+    <p class="hint" id="accEmail"></p>
+    <div class="field"><label for="np1">Nova senha</label><input id="np1" type="password" autocomplete="new-password" minlength="8"></div>
+    <div class="field"><label for="np2">Repita a nova senha</label><input id="np2" type="password" autocomplete="new-password" minlength="8"></div>
+    <p class="err" id="accErr" hidden></p>
+    <button class="btn" type="submit">Trocar senha</button>
+    <button class="btn ghost" type="button" id="outBtn">Sair do painel</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SB="https://rmrweaakkdifvzrhfgtm.supabase.co",SBK="sb_publishable_742tZNgzsT6rlvv0encV2g_PX5ge65K",BUCKET="wabi-pratos";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=s=>{s=String(s||"").trim().replace(/[R$\s]/g,"");if(!s)return NaN;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return Number(s)};
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let sess=null,cats=[],dishes=[],cur=null,newFile=null,clearPhoto=false;
+
+function toast(t,bad){const e=$("toast");e.textContent=t;e.classList.toggle("bad",!!bad);e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function saveSess(s){sess=s;try{s?localStorage.setItem("wabiAdm",JSON.stringify(s)):localStorage.removeItem("wabiAdm")}catch(e){}}
+async function auth(path,body){const r=await fetch(SB+"/auth/v1/"+path,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw d;return d}
+async function refresh(){const d=await auth("token?grant_type=refresh_token",{refresh_token:sess.refresh_token});saveSess({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000-60000,email:d.user?.email||sess.email})}
+async function api(path,opt={},retry=true){
+  if(sess&&Date.now()>sess.expires_at)await refresh();
+  const r=await fetch(SB+path,{...opt,headers:{apikey:SBK,Authorization:"Bearer "+sess.access_token,...(opt.headers||{})}});
+  if(r.status===401&&retry){await refresh();return api(path,opt,false)}
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw new Error(m||("Erro "+r.status))}
+  return r.status===204?null:r.json().catch(()=>null);
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("loginBtn"),er=$("loginErr");er.hidden=true;b.disabled=true;b.textContent="Entrando…";
+  try{const d=await auth("token?grant_type=password",{email:$("em").value.trim(),password:$("pw").value});
+    saveSess({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000-60000,email:d.user.email});
+    await start();
+  }catch(x){er.textContent=(x&&x.error_code==="invalid_credentials")||x?.error==="invalid_grant"?"E-mail ou senha incorretos. Confira e tente de novo.":(x.message||"Não foi possível entrar agora. Verifique a internet e tente de novo.");er.hidden=false}
+  b.disabled=false;b.textContent="Entrar";
+});
+
+async function start(){
+  const ok=await api("/rest/v1/rpc/wabi_is_admin",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+  if(!ok){saveSess(null);$("loginErr").textContent="Esta conta não tem acesso ao painel da Wabi Sabi.";$("loginErr").hidden=false;$("login").hidden=false;$("app").hidden=true;return}
+  $("login").hidden=true;$("app").hidden=false;$("accEmail").textContent="Conectado como "+sess.email;
+  await load();
+}
+async function load(){
+  [cats,dishes]=await Promise.all([
+    api("/rest/v1/wabi_categorias?select=id,nome,rotulo,posicao&order=posicao"),
+    api("/rest/v1/wabi_pratos?select=*&order=posicao")
+  ]);
+  const opts=cats.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join("");
+  const keep=$("fcat").value;$("fcat").innerHTML='<option value="">Todas</option>'+opts;$("fcat").value=keep;$("fCat").innerHTML=opts;
+  draw();
+}
+function draw(){
+  const q=norm($("q").value.trim()),fc=$("fcat").value,fs=$("fst").value;let n=0,html="";
+  cats.forEach(c=>{
+    if(fc&&String(c.id)!==fc)return;
+    const ds=dishes.filter(d=>d.categoria_id===c.id&&(!q||norm(d.nome+" "+d.descricao).includes(q))&&(!fs||(fs==="promo"&&d.preco_antigo)||(fs==="dest"&&d.destaque)||(fs==="off"&&!d.ativo))).sort((a,b)=>a.posicao-b.posicao);
+    if(!ds.length)return;n+=ds.length;
+    html+=`<section class="cat"><h2>${esc(c.nome)}<small>${ds.length} ${ds.length>1?"pratos":"prato"}</small></h2>`+ds.map(d=>`<div class="dish${d.ativo?"":" off"}"><div class="ph" style="${d.imagem_url?`background-image:url('${esc(d.imagem_url)}')`:""}"></div><div class="tx"><div class="nm">${esc(d.nome)}</div><div class="pr">${brl(d.preco)}${d.preco_antigo?`<s>${brl(d.preco_antigo)}</s>`:""}</div><div class="chips">${d.preco_antigo?'<span class="chip promo">Promoção</span>':""}${d.destaque?'<span class="chip dest">Destaque</span>':""}${d.ativo?"":'<span class="chip off">Escondido</span>'}</div></div><button class="btn ghost edit" type="button" data-edit="${d.id}">Editar</button></div>`).join("")+"</section>";
+  });
+  $("list").innerHTML=html||'<p class="empty">Nenhum prato encontrado com esse filtro.</p>';
+  $("stats").textContent=`${n} de ${dishes.length} pratos · ${dishes.filter(d=>d.preco_antigo).length} em promoção · ${dishes.filter(d=>!d.ativo).length} escondidos`;
+}
+["q","fcat","fst"].forEach(id=>$(id).addEventListener("input",draw));
+
+function setPh(url){const p=$("fPh");p.style.backgroundImage=url?`url('${url}')`:"";p.textContent=url?"":"Sem foto"}
+function promoInfo(){const p=num($("fPreco").value),o=num($("fAntigo").value);$("promoInfo").textContent=(p>0&&o>p)?`Desconto de ${Math.round((1-p/o)*100)}%: de ${brl(o)} por ${brl(p)}.`:"O preço normal precisa ser maior que o preço atual."}
+function openEd(d){
+  cur=d||null;newFile=null;clearPhoto=false;$("fFile").value="";$("edErr").hidden=true;$("delBox").hidden=true;
+  $("edTitle").textContent=d?"Editar prato":"Novo prato";$("delBtn").hidden=!d;
+  $("fNome").value=d?.nome||"";$("fCat").value=d?.categoria_id||$("fcat").value||cats[0]?.id;$("fDesc").value=d?.descricao||"";
+  $("fPreco").value=d?String(d.preco).replace(".",","):"";$("fPromo").checked=!!d?.preco_antigo;$("fAntigo").value=d?.preco_antigo?String(d.preco_antigo).replace(".",","):"";
+  $("fAtivo").checked=d?d.ativo:true;$("fDest").checked=!!d?.destaque;$("fCham").value=d?.chamada||"";$("fFrase").value=d?.frase_destaque||"";
+  $("promoBox").hidden=!$("fPromo").checked;$("destBox").hidden=!$("fDest").checked;promoInfo();setPh(d?.imagem_url||"");
+  $("ed").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("fNome").focus(),50);
+}
+function closeAll(){$("ed").hidden=true;$("acc").hidden=true;document.body.style.overflow=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openEd(dishes.find(d=>d.id==b.dataset.edit));if(e.target.closest("[data-close]")||e.target.classList.contains("sheet"))closeAll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("newBtn").onclick=()=>openEd(null);
+$("fPromo").onchange=()=>{$("promoBox").hidden=!$("fPromo").checked;if($("fPromo").checked)$("fAntigo").focus()};
+$("fDest").onchange=()=>{$("destBox").hidden=!$("fDest").checked};
+$("fPreco").oninput=promoInfo;$("fAntigo").oninput=promoInfo;
+$("fNoPhoto").onclick=()=>{newFile=null;clearPhoto=true;$("fFile").value="";setPh("")};
+$("fFile").onchange=()=>{const f=$("fFile").files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Escolha um arquivo de imagem (JPG, PNG ou WEBP).",true);return}newFile=f;clearPhoto=false;setPh(URL.createObjectURL(f))};
+
+async function shrink(file){
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)});
+  const max=1200,sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.85));
+}
+async function upload(file){
+  const blob=await shrink(file),path=`pratos/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  await api(`/storage/v1/object/${BUCKET}/${path}`,{method:"POST",headers:{"Content-Type":"image/jpeg","x-upsert":"false"},body:blob});
+  return `${SB}/storage/v1/object/public/${BUCKET}/${path}`;
+}
+$("edForm").addEventListener("submit",async e=>{
+  e.preventDefault();const er=$("edErr");er.hidden=true;
+  const nome=$("fNome").value.trim(),preco=num($("fPreco").value),promo=$("fPromo").checked,antigo=num($("fAntigo").value);
+  const fail=m=>{er.textContent=m;er.hidden=false};
+  if(!nome)return fail("Digite o nome do prato.");
+  if(!(preco>=0))return fail("Digite o preço só com números, por exemplo 39,90.");
+  if(promo&&!(antigo>preco))return fail("Na promoção, o preço normal precisa ser maior que o preço atual.");
+  const b=$("saveBtn");b.disabled=true;b.textContent="Salvando…";
+  try{
+    let imagem=cur?.imagem_url||"";if(clearPhoto)imagem="";if(newFile){b.textContent="Enviando foto…";imagem=await upload(newFile)}
+    const catId=Number($("fCat").value);
+    const row={nome,categoria_id:catId,descricao:$("fDesc").value.trim(),preco,preco_antigo:promo?antigo:null,imagem_url:imagem,ativo:$("fAtivo").checked,destaque:$("fDest").checked,chamada:$("fCham").value.trim(),frase_destaque:$("fFrase").value.trim(),updated_at:new Date().toISOString()};
+    if(cur){await api(`/rest/v1/wabi_pratos?id=eq.${cur.id}`,{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)})}
+    else{row.posicao=Math.max(-1,...dishes.filter(d=>d.categoria_id===catId).map(d=>d.posicao))+1;await api("/rest/v1/wabi_pratos",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)})}
+    closeAll();toast(cur?"Prato atualizado no cardápio":"Prato adicionado ao cardápio");await load();
+  }catch(x){fail("Não foi possível salvar: "+x.message+". Tente de novo.")}
+  b.disabled=false;b.textContent="Salvar";
+});
+$("delBtn").onclick=()=>{$("delName").textContent=cur.nome;$("delBox").hidden=false;$("delBox").scrollIntoView({block:"nearest"})};
+$("delNo").onclick=()=>{$("delBox").hidden=true};
+$("delYes").onclick=async()=>{try{await api(`/rest/v1/wabi_pratos?id=eq.${cur.id}`,{method:"DELETE"});closeAll();toast("Prato excluído");await load()}catch(x){toast("Não foi possível excluir: "+x.message,true)}};
+
+$("menuBtn").onclick=()=>{$("accErr").hidden=true;$("np1").value=$("np2").value="";$("acc").hidden=false;document.body.style.overflow="hidden"};
+$("accForm").addEventListener("submit",async e=>{
+  e.preventDefault();const a=$("np1").value,b=$("np2").value,er=$("accErr");er.hidden=true;
+  if(a.length<8){er.textContent="A senha precisa ter pelo menos 8 caracteres.";er.hidden=false;return}
+  if(a!==b){er.textContent="As duas senhas não são iguais.";er.hidden=false;return}
+  try{await api("/auth/v1/user",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:a})});closeAll();toast("Senha trocada")}
+  catch(x){er.textContent="Não foi possível trocar a senha: "+x.message;er.hidden=false}
+});
+$("outBtn").onclick=()=>{saveSess(null);closeAll();$("app").hidden=true;$("login").hidden=false;$("pw").value=""};
+
+(async()=>{try{const s=JSON.parse(localStorage.getItem("wabiAdm")||"null");if(s){sess=s;await start()}}catch(e){saveSess(null);$("login").hidden=false;$("app").hidden=true}})();
+</script>
+</body>
+</html>
