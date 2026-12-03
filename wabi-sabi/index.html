@@ -266,6 +266,22 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
 .rv{opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html:not(.motion) .rv{opacity:1;transform:none;transition:none}html:not(.motion) .hero > img{animation:none}}
+
+/* botão do topo some quando a barra de baixo aparece (celular) */
+.topcta{transition:opacity .3s,transform .3s,background .25s,color .25s}
+@media (max-width:860px){body.dock-on .topcta{opacity:0;transform:translateY(-10px);pointer-events:none}}
+/* delivery: chama atenção sem gritar */
+.deliv{position:relative;overflow:hidden;isolation:isolate}
+.deliv .live{width:8px;height:8px;border-radius:50%;background:#5fbf77;flex:none;position:relative}
+.deliv .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#5fbf77;animation:ping 1.6s ease-out infinite}
+@keyframes ping{to{transform:scale(2.8);opacity:0}}
+.deliv.off .live{background:var(--mist,#9a9a95)}.deliv.off .live::after{display:none}
+.deliv::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(244,244,241,.22) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5.5s ease-in-out 1.5s infinite}
+@keyframes shine{0%,62%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.dock .deliv{border-color:var(--washi)}
+.dock.on .deliv{animation:nudge .7s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes nudge{0%{transform:translateY(14px) scale(.94)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){html:not(.motion) .deliv::before,html:not(.motion) .deliv .live::after,html:not(.motion) .dock.on .deliv{animation:none}}
 </style>
 </head>
 <body>
@@ -279,7 +295,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <a class="lnk" href="#pratos">pratos</a>
       <a class="lnk" href="#perguntas">perguntas</a>
       <a class="lnk" href="#peca">visite</a>
-      <a class="btn btn-main" href="/wabi-sabi/cardapio/" data-track="clique_cardapio" data-loc="topo">ver cardápio</a>
+      <a class="btn btn-main topcta" href="/wabi-sabi/cardapio/" data-track="clique_cardapio" data-loc="topo">ver cardápio</a>
     </nav>
   </div>
 </header>
@@ -294,7 +310,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
       <div class="hero-foot">
         <div class="ctas">
           <a class="btn btn-main" href="/wabi-sabi/cardapio/" data-track="clique_cardapio" data-loc="capa">ver cardápio</a>
-          <a class="btn btn-ghost" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="capa">pedir delivery</a>
+          <a class="btn btn-ghost deliv" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="capa">pedir delivery</a>
         </div>
         <span class="status"><i class="dot" id="dot"></i><span id="status">seg a sáb, a partir das 18h</span></span>
         <a class="scroll" href="#restaurante"><i></i>descer · explorar</a>
@@ -412,7 +428,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
           <div><span>instagram</span><strong><a href="https://www.instagram.com/wabisabi.culinariajaponesa/" target="_blank" rel="noopener" data-track="clique_instagram" data-loc="visite" style="text-decoration:none">@wabisabi.culinariajaponesa</a></strong></div>
         </div>
         <div class="ctas">
-          <a class="btn btn-main" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="peca">pedir delivery</a>
+          <a class="btn btn-main deliv" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="peca">pedir delivery</a>
           <a class="btn btn-ghost" href="/wabi-sabi/cardapio/" data-track="clique_cardapio" data-loc="peca">ver cardápio</a>
         </div>
       </div>
@@ -454,7 +470,7 @@ footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-
 
 <div class="dock" id="dock">
   <a class="btn btn-main" href="/wabi-sabi/cardapio/" data-track="clique_cardapio" data-loc="barra_fixa">ver cardápio</a>
-  <a class="btn btn-ghost" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="barra_fixa">delivery</a>
+  <a class="btn btn-ghost deliv" href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener" data-track="clique_delivery" data-loc="barra_fixa">delivery</a>
 </div>
 
 <script>
@@ -512,7 +528,7 @@ document.getElementById("copiar").addEventListener("click",function(){
 
 // Topo ganha fundo ao rolar; barra fixa no celular
 (function(){var top=document.getElementById("top"),dock=document.getElementById("dock"),ticking=false;
-  function upd(){var y=scrollY;top.classList.toggle("scrolled",y>40);dock.classList.toggle("on",y>innerHeight*.8);ticking=false}
+  function upd(){var y=scrollY;top.classList.toggle("scrolled",y>40);dock.classList.toggle("on",y>innerHeight*.8);document.body.classList.toggle("dock-on",y>innerHeight*.8);ticking=false}
   addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();})();
 
 // Entrada suave das imagens
@@ -522,6 +538,20 @@ document.getElementById("copiar").addEventListener("click",function(){
   if(still||!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in")});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(el){io.observe(el)});
+})();
+
+// delivery: mostra se está aberto agora (horário de Brasília) com um ponto vivo
+(function(){
+  function sp(){try{var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()),g=function(t){return p.filter(function(x){return x.type===t})[0].value};
+    return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),h:(+g("hour")%24)+(+g("minute"))/60}}catch(e){var n=new Date();return{d:n.getDay(),h:n.getHours()+n.getMinutes()/60}}}
+  var els=document.querySelectorAll(".deliv");
+  els.forEach(function(el){el.dataset.label=el.textContent.trim();});
+  function upd(){var t=sp(),open=t.d>=1&&t.d<=6&&t.h>=18&&t.h<23;
+    els.forEach(function(el){var short=el.closest(".dock");
+      el.classList.toggle("off",!open);
+      el.innerHTML='<i class="live" aria-hidden="true"></i>'+(open?(short?"pedir agora":"pedir delivery"):(short?"delivery":el.dataset.label));
+      el.setAttribute("aria-label",open?"Pedir delivery agora, aberto":"Pedir delivery, abre às 18h");});}
+  upd();setInterval(upd,60000);
 })();
 </script>
 </body>
