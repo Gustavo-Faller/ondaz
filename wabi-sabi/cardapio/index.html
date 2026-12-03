@@ -77,10 +77,40 @@ h1{font-family:var(--f-display);font-weight:500;font-style:italic;font-size:clam
 .search{display:flex;align-items:center;gap:8px;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:12px;padding:0 12px}
 .search input{flex:1;min-width:0;background:none;border:0;color:var(--washi);font:inherit;padding:11px 0;outline:none}
 .search label{color:var(--mist);display:flex}
-.cats{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.catwrap{min-width:0;display:flex;align-items:center;gap:8px;padding-bottom:14px;margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.allcats{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--ink-3);background:var(--ink-2);display:grid;place-items:center;transition:background .2s,transform .2s}
+.allcats:active{transform:scale(.92)}
+.allcats svg{width:16px;height:16px}
+/* roleta de categorias: arraste e a do centro é escolhida */
+.wheel{position:relative;flex:1;min-width:0}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-block:2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 .cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;padding:7px 13px;border-radius:999px;font-size:13px;color:var(--mist);text-decoration:none;border:1px solid var(--ink-3);white-space:nowrap}
+.cats::before,.cats::after{content:"";flex:0 0 calc(50% - 30px)}
+.cats a{--d:0;flex:none;scroll-snap-align:center;padding:7px 13px;border-radius:999px;font-size:13px;color:var(--mist);text-decoration:none;border:1px solid var(--ink-3);white-space:nowrap;transform:scale(calc(1 - var(--d) * .14));opacity:calc(1 - var(--d) * .5);transition:background .25s,color .25s,border-color .25s}
 .cats a.on{background:var(--washi);color:var(--ink);border-color:var(--washi);font-weight:700}
+.pin{position:absolute;left:50%;bottom:-9px;width:5px;height:5px;border-radius:50%;background:var(--washi);transform:translateX(-50%);opacity:.7}
+.wheel.spin .pin{animation:pin .5s ease infinite alternate}
+@keyframes pin{to{transform:translate(-50%,-3px)}}
+.wheelhint{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.wheel.hint .wheelhint{opacity:.8}
+/* todas as categorias */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cgrid button{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--ink-3);background:var(--ink);animation:cin .4s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i) * 18ms)}
+.cgrid button.on{border-color:var(--washi)}
+.cgrid b{font-family:var(--f-display);font-size:17px;font-weight:600}
+.cgrid small{color:var(--mist);font-size:12px}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}}
+/* chegada na categoria */
+section.cat > header h2{background:linear-gradient(var(--washi),var(--washi)) 0 100%/0 1px no-repeat}
+section.cat.arrive > header h2{animation:sweep 1.2s ease}
+@keyframes sweep{30%,70%{background-size:100% 1px}100%{background-size:0 1px;background-position:100% 100%}}
+/* pratos entram ao rolar */
+.js-rv .item{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.2,1)}
+.js-rv .item.in{opacity:1;transform:none}
+/* voltar ao topo */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid var(--ink-3);background:color-mix(in srgb,var(--ink-2) 90%,transparent);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:18px;height:18px}
 
 /* destaques */
 .feat{padding-block:28px 6px}
@@ -328,7 +358,7 @@ footer a{color:var(--mist)}
 <div class="bar">
   <div class="wrap">
     <div class="search"><label for="q" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label><input id="q" type="search" placeholder="Buscar: temaki, hot, salmão, poke…" autocomplete="off"></div>
-    <nav class="cats" id="cats" aria-label="Categorias"></nav>
+    <div class="catwrap"><button type="button" class="allcats" id="allcats" aria-label="Ver todas as categorias" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><div class="wheel" id="wheel"><nav class="cats" id="cats" aria-label="Categorias"></nav><i class="pin" aria-hidden="true"></i><span class="wheelhint" aria-hidden="true">arraste para escolher</span></div></div>
   </div>
 </div>
 
@@ -386,6 +416,8 @@ footer a{color:var(--mist)}
     <div class="addrow" hidden><div class="qty"><button type="button" id="dMinus" aria-label="Menos">−</button><span class="num" id="dQ">1</span><button type="button" id="dPlus" aria-label="Mais">+</button></div><button type="button" class="wa" id="dAdd"></button></div>
   </div>
 </div></div>
+<div class="sheet" id="csheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="cTitle"><header><h2 id="cTitle">O que você quer comer?</h2><button type="button" class="x" id="cClose" aria-label="Fechar">✕</button></header><div class="cgrid" id="cgrid"></div></div></div>
+<button type="button" class="totop" id="totop" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="cartbar" id="cartbar" hidden><button type="button" id="openCart"><span><span class="badge num" id="cCount">0</span> Ver pedido</span><span class="num" id="cTotal">R$ 0,00</span></button></div>
 
@@ -491,7 +523,7 @@ function render(){
   document.getElementById("none").hidden=any;
   document.getElementById("feat").hidden=!!q;document.getElementById("guia").hidden=!!q;document.getElementById("moods").hidden=!!q;
   loadImgs(document.getElementById("list"));
-  spy();
+  spy();reveal&&reveal();window.paintWheel&&paintWheel();
 }
 function loadImgs(root){
   root.querySelectorAll("[data-img]").forEach(el=>{const src=el.dataset.img;if(!src)return;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${src}")`};im.src=src;});
@@ -533,20 +565,75 @@ function closeSheet(){document.getElementById("sheet").hidden=true;document.getE
 let io;
 let activeCi=null;
 let pageScrolling=false,psT;
-addEventListener("scroll",()=>{pageScrolling=true;clearTimeout(psT);psT=setTimeout(()=>{pageScrolling=false;centerChip()},180)},{passive:true});
+let navTarget=null;
+addEventListener("scroll",()=>{pageScrolling=true;clearTimeout(psT);psT=setTimeout(()=>{pageScrolling=false;
+  if(navTarget!==null){const t=navTarget;navTarget=null;activeCi=null;setActive(t);arrive(t)}
+  centerChip()},180)},{passive:true});
 function centerChip(){
-  const bar=document.getElementById("cats"),a=bar.querySelector("a.on");if(!a)return;
+  if(window.wheelUser)return;const bar=document.getElementById("cats"),a=bar.querySelector("a.on");if(!a)return;
   const left=Math.max(0,a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2);
   if(Math.abs(bar.scrollLeft-left)>2)bar.scrollTo({left,behavior:reduce?"auto":"smooth"});
 }
 function setActive(ci){
-  if(ci===activeCi)return;activeCi=ci;
+  if(navTarget!==null||ci===activeCi)return;activeCi=ci;
   document.querySelectorAll("#cats a").forEach(a=>a.classList.toggle("on",a.dataset.ci===ci));
   if(!pageScrolling)centerChip();
 }
+// vai até a categoria escolhida
+function goCat(ci){
+  const s=document.getElementById("c"+ci);if(!s)return;
+  navTarget=ci;activeCi=ci;
+  document.querySelectorAll("#cats a").forEach(a=>a.classList.toggle("on",a.dataset.ci===ci));
+  const before=scrollY;s.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  setTimeout(()=>{if(navTarget===ci&&Math.abs(scrollY-before)<2){navTarget=null;arrive(ci);centerChip()}},120);
+}
+function arrive(ci){const s=document.getElementById("c"+ci);if(!s||reduce)return;s.classList.remove("arrive");void s.offsetWidth;s.classList.add("arrive")}
+// roleta: o que para no centro é escolhido
+(function(){
+  const bar=document.getElementById("cats"),wheel=document.getElementById("wheel");
+  let user=false,raf=0,settleT,last=null;
+  const centerA=()=>{const mid=bar.getBoundingClientRect().left+bar.clientWidth/2;let best=null,bd=1e9;
+    bar.querySelectorAll("a").forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=a}});return best};
+  function paint(){raf=0;const r0=bar.getBoundingClientRect(),mid=r0.left+bar.clientWidth/2,half=bar.clientWidth/2;
+    bar.querySelectorAll("a").forEach(a=>{const r=a.getBoundingClientRect();if(r.right<r0.left-40||r.left>r0.right+40)return;
+      a.style.setProperty("--d",Math.min(1,Math.abs(r.left+r.width/2-mid)/half).toFixed(3))});
+    if(user){const a=centerA();if(a&&a!==last){last=a;bar.querySelectorAll("a.on").forEach(x=>x!==a&&x.classList.remove("on"));a.classList.add("on");try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}}}
+  const settle=()=>{wheel.classList.remove("spin");if(!user)return;user=window.wheelUser=false;const a=centerA();if(a)goCat(a.dataset.ci)};
+  const mark=()=>{user=window.wheelUser=true;last=null;wheel.classList.remove("hint")};
+  bar.addEventListener("touchstart",mark,{passive:true});
+  bar.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")mark()});
+  bar.addEventListener("wheel",e=>{mark();if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();bar.scrollLeft+=e.deltaY}},{passive:false});
+  bar.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(paint);if(user)wheel.classList.add("spin");clearTimeout(settleT);settleT=setTimeout(settle,"onscrollend" in window?400:160)},{passive:true});
+  if("onscrollend" in window)bar.addEventListener("scrollend",()=>{clearTimeout(settleT);settle()});
+  bar.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();user=window.wheelUser=false;clearTimeout(settleT);goCat(a.dataset.ci);centerChip()});
+  addEventListener("resize",()=>{if(!raf)raf=requestAnimationFrame(paint)});
+  window.paintWheel=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+  // dica rápida na primeira visita
+  let seen=false;try{seen=localStorage.getItem("wabiWheel")}catch(e){}
+  if(!seen){wheel.classList.add("hint");setTimeout(()=>wheel.classList.remove("hint"),4000);try{localStorage.setItem("wabiWheel","1")}catch(e){}}
+})();
+// todas as categorias
+(function(){
+  const sh=document.getElementById("csheet"),grid=document.getElementById("cgrid"),btn=document.getElementById("allcats");
+  function open(){grid.innerHTML=DATA.map((c,ci)=>`<button type="button" data-ci="${ci}" style="--i:${Math.min(ci,30)}"${String(ci)===activeCi?' class="on"':""}><b>${esc(c[1])}</b><small>${c[3].length} ${c[3].length>1?"opções":"opção"}</small></button>`).join("");
+    sh.hidden=false;document.body.style.overflow="hidden";(grid.querySelector(".on")||document.getElementById("cClose")).focus()}
+  function close(){sh.hidden=true;document.body.style.overflow="";btn.focus()}
+  btn.onclick=open;document.getElementById("cClose").onclick=close;
+  sh.addEventListener("click",e=>{if(e.target===sh)return close();const b=e.target.closest("[data-ci]");if(!b)return;sh.hidden=true;document.body.style.overflow="";
+    if(!document.getElementById("c"+b.dataset.ci)){document.getElementById("q").value="";render()}goCat(b.dataset.ci);centerChip()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
+})();
+// pratos aparecem ao rolar; botão de voltar ao topo
+let rvIO=null;
+if(!(location.hash!=="#animar"&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window){document.documentElement.classList.add("js-rv");
+  rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"})}
+function reveal(){if(!rvIO)return;document.querySelectorAll("#list .item:not(.in)").forEach(el=>rvIO.observe(el))}
+(function(){const b=document.getElementById("totop");let tk=false;
+  addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{b.classList.toggle("on",scrollY>innerHeight*1.5);tk=false})},{passive:true});
+  b.onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});})();
 function spy(){
   io&&io.disconnect();activeCi=null;
-  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.dataset.ci)}),{rootMargin:"-160px 0px -60% 0px"});
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.dataset.ci)}),{rootMargin:"-170px 0px -60% 0px"});
   document.querySelectorAll("section.cat").forEach(s=>io.observe(s));
 }
 // hora de Cachoeira do Sul, mesmo que o celular esteja em outro fuso
