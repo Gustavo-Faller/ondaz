@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Página não encontrada</title>
+<link rel="icon" href="/wabi-sabi/favicon.png">
+<style>
+:root{--ink:#0a0a0a;--washi:#f4f4f1;--mist:#a3a39e;--line:rgba(244,244,241,.14)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--washi);font-family:"Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;padding:32px max(24px,env(safe-area-inset-left,0px)) calc(32px + env(safe-area-inset-bottom,0px));text-align:center}
+main{max-width:460px;display:grid;justify-items:center;gap:22px;animation:in .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+img{width:150px;height:auto}
+.n{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(64px,18vw,110px);line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--washi)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(24px,6vw,32px);line-height:1.2}
+p{color:var(--mist);font-size:15px;line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--washi);color:var(--washi);text-decoration:none;font-size:13.5px;letter-spacing:.08em;transition:background .25s,color .25s}
+a.main{background:var(--washi);color:var(--ink)}
+a:hover{background:var(--washi);color:var(--ink)}
+a:focus-visible{outline:2px solid var(--washi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<main id="m">
+  <span class="n" aria-hidden="true">404</span>
+  <h1>Esta página não existe</h1>
+  <p>O endereço pode ter mudado ou foi digitado com algum erro.</p>
+  <nav><a class="main" href="/">voltar ao início</a></nav>
+</main>
+<script>
+(function(){
+  var h=location.hostname,p=location.pathname;
+  if(h.indexOf("wabisabi")<0&&p.indexOf("/wabi-sabi")!==0)return;
+  document.title="Página não encontrada | Wabi Sabi Culinária Japonesa";
+  document.getElementById("m").innerHTML=
+   '<img src="/wabi-sabi/logo.webp" width="720" height="408" alt="Wabi Sabi Culinária Japonesa">'+
+   '<span class="n" aria-hidden="true">404</span>'+
+   '<h1>Este prato não está no cardápio</h1>'+
+   '<p>A página que você procurou não existe ou mudou de lugar. Mas a cozinha continua aberta.</p>'+
+   '<nav><a class="main" href="/wabi-sabi/cardapio/">ver cardápio</a>'+
+   '<a href="https://pedido.anota.ai/loja/WabiSabiSushiDelivery?from=site" target="_blank" rel="noopener">pedir delivery</a>'+
+   '<a href="/wabi-sabi/">página inicial</a></nav>';
+})();
+</script>
+</body>
+</html>

@@ -815,4 +815,7 @@ async function loadLive(){
 }
 if(liveRaw){try{if(!applyLive(JSON.parse(liveRaw)))liveRaw=null}catch(e){liveRaw=null}}
 renderCats();renderRail();render();startAuto();updateCart();status();setInterval(status,60000);loadLive();
-</script>
+</script><!-- Google Analytics 4: coloque o ID da propriedade (G-XXXXXXX) entre as aspas no fim para ligar.
+     Os cliques já mandam os eventos clique_cardapio, clique_delivery e clique_whatsapp. -->
+<script>(function(id){if(!id)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",id)})("");</script>
+
